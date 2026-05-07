@@ -630,3 +630,5 @@ fi
 
 # Make bash environment update easier
 alias re-bash='_git_update_repo ${BASHCONFD} &> /dev/null; source "${HOME}"/.bashrc'
+
+[[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path bash)"
