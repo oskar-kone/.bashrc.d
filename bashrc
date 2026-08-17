@@ -173,6 +173,17 @@ function _git_update_repo() {
     fi
 }
 
+# Check to see if system is headless
+# usage:
+#   if _is_headless; then
+#       do-something;
+#   else
+#       do-something-else;
+#   fi
+function _is_headless() {
+    [ -z "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ]
+}
+
 ################################################################################
 # Public Functions
 
@@ -571,8 +582,14 @@ alias st='git st' # Use git alias
 alias lol='git lol' # Use git alias
 alias lh='git lh' # Use git alias
 alias gd='git diff'
-alias gt='qgit --all -n 4000' # Start git GUI
-alias gh='qgit -n 4000 HEAD origin/master master' # Start git GUI
+
+if _is_headless; then
+    alias gt='echo "No GUI"'
+    alias gh='echo "No GUI"'
+else
+    alias gt='qgit --all -n 4000' # Start git GUI
+    alias gh='qgit -n 4000 HEAD origin/master master' # Start git GUI
+fi
 
 # Process aliases
 alias ctop='top -o %CPU' #cpu
