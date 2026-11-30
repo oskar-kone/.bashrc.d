@@ -618,8 +618,8 @@ alias changelog="xargs -I% -- zless /usr/share/doc/%/changelog.gz <<<"
 
 # Code utils
 alias codecheck='cppcheck -j4 --enable=warning,performance,portability,style --inline-suppr --quiet'
-alias github='/usr/bin/gh'
-alias gg='/usr/bin/gh'
+alias github='/snap/bin/gh'
+alias gg='/snap/bin/gh'
 alias rust="${HOME}/.cargo/bin/evcxr"
 
 # Just for fun
